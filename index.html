@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dating Slop Simulator (all versions)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    #search {
+      background: var(--card);
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 100%;
+      max-width: 300px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #search:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      background-color: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.1);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .info {
+      overflow: hidden;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .category {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Dating Slop Simulator (all versions)</h1>
+    <input type="text" id="search" placeholder="Cerca nome o categoria..." autocomplete="off">
+  </header>
+
+  <main class="grid" id="launcher-grid"></main>
+
+  <script>
+    // =========================================================================
+    // 1. AGGIUNGI QUI I TUOI SITI
+    // Ti basta copiare una riga { nome: "...", url: "...", icona: "...", categoria: "..." },
+    // =========================================================================
+    const siti = [
+      { nome: "v0.1", url: "https://aleted2812.github.io/Dating-slop-simulator-menu-v0.1/", icona: "⚙️", categoria: "indev" },
+      { nome: "v0.2", url: "https://aleted2812.github.io/Dating-slop-simulator-v0.2/", icona: "⚙️", categoria: "indev" },
+      
+      // Esempio pronto da copiare per nuovi siti:
+      // { nome: "Nome Sito", url: "https://esempio.com", icona: "🌐", categoria: "Altro" },
+    ];
+
+    // =========================================================================
+    // 2. LOGICA DEL LAUNCHER (Non serve modificarla)
+    // =========================================================================
+    const grid = document.getElementById("launcher-grid");
+    const searchInput = document.getElementById("search");
+
+    function renderSiti(filtro = "") {
+      grid.innerHTML = "";
+      const testo = filtro.toLowerCase();
+
+      const filtrati = siti.filter(sito => 
+        sito.nome.toLowerCase().includes(testo) || 
+        sito.categoria.toLowerCase().includes(testo)
+      );
+
+      filtrati.forEach(sito => {
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = sito.url;
+        card.target = "_blank"; // Apre in una nuova scheda (rimuovi questa riga se vuoi aprirli nella stessa)
+        card.rel = "noopener noreferrer";
+
+        card.innerHTML = `
+          <div class="icon">${sito.icona}</div>
+          <div class="info">
+            <div class="name">${sito.nome}</div>
+            <div class="category">${sito.categoria}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => renderSiti(e.target.value));
+
+    // Avvio iniziale
+    renderSiti();
+  </script>
+</body>
+</html>
